@@ -1,0 +1,133 @@
+[
+  {
+    "id": 1782583303751,
+    "title": "пальто ",
+    "category": "top",
+    "season": "summer"
+  },
+  {
+    "id": 1782583326987,
+    "title": "брюки",
+    "category": "bottom",
+    "season": "summer"
+  },
+  {
+    "id": 1782583933856,
+    "title": "пальто",
+    "category": "top",
+    "season": "demi",
+    "imageUrl": "http://localhost:5000/uploads/1782583933851.webp"
+  },
+  {
+    "id": 1782584062373,
+    "title": "пальто",
+    "category": "top",
+    "season": "demi",
+    "imageUrl": "http://localhost:5000/uploads/1782584062360.jpg"
+  },
+  {
+    "id": 1782584527123,
+    "title": "пальто",
+    "category": "top",
+    "season": "demi",
+    "imageUrl": "http://localhost:5000/uploads/1782584527120.webp"
+  },
+  {
+    "id": 1782584541352,
+    "title": "брюки",
+    "category": "bottom",
+    "season": "demi",
+    "imageUrl": "http://localhost:5000/uploads/1782584541351.webp"
+  },
+  {
+    "id": 1782584549837,
+    "title": "сапоги",
+    "category": "shoes",
+    "season": "demi",
+    "imageUrl": "http://localhost:5000/uploads/1782584549827.jpg"
+  },
+  {
+    "id": 1782585423560,
+    "title": "пальто",
+    "category": "top",
+    "season": "demi",
+    "imageUrl": "http://localhost:5000/uploads/1782585423558.webp"
+  },
+  {
+    "id": 1782585471654,
+    "title": "пальто",
+    "category": "top",
+    "season": "autumn",
+    "imageUrl": "http://localhost:5000/uploads/1782585471651.webp"
+  },
+  {
+    "id": 1782585602007,
+    "title": "пальто",
+    "category": "top",
+    "season": "autumn",
+    "imageUrl": "http://localhost:5000/uploads/1782585602005.webp"
+  },
+  {
+    "id": 1782585762455,
+    "title": "пальто",
+    "category": "top",
+    "season": "autumn",
+    "imageUrl": "http://localhost:5000/uploads/1782585762453.webp"
+  },
+  {
+    "id": 1782586236146,
+    "title": "пальто",
+    "category": "top",
+    "season": "autumn",
+    "imageUrl": "http://localhost:5000/uploads/1782586236143.webp"
+  },
+  {
+    "id": 1782586236148,
+    "title": "пальто",
+    "category": "top",
+    "season": "autumn",
+    "imageUrl": "http://localhost:5000/uploads/1782586236144.webp"
+  },
+  {
+    "id": 1782586280153,
+    "title": "пальто",
+    "category": "top",
+    "season": "autumn",
+    "imageUrl": "http://localhost:5000/uploads/1782586280152.webp"
+  },
+  {
+    "id": 1782586280155,
+    "title": "пальто",
+    "category": "top",
+    "season": "autumn",
+    "imageUrl": "http://localhost:5000/uploads/1782586280151.webp"
+  },
+  {
+    "id": 1782586922611,
+    "title": "пальто",
+    "category": "top",
+    "season": "autumn",
+    "imageUrl": "http://localhost:5000/uploads/1782586922608.webp"
+  },
+  {
+    "id": 1782586944602,
+    "title": "пальто",
+    "category": "top",
+    "season": "autumn",
+    "imageUrl": "http://localhost:5000/uploads/1782586944600.webp"
+  },
+  {
+    "id": 1782586957791,
+    "title": "брюки",
+    "category": "bottom",
+    "season": "autumn",
+    "imageUrl": "http://localhost:5000/uploads/1782586957790.webp"
+  },
+  {
+    "id": 1782586968405,
+    "title": "сапоги",
+    "category": "shoes",
+    "season": "autumn",
+    "imageUrl": "http://localhost:5000/uploads/1782586968393.jpg"
+  }
+]

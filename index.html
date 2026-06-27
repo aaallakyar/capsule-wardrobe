@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉDITION // Капсульный гардероб</title>
+    <style>
+        :root {
+            --bg-color: #fcfcfc;
+            --card-bg: #ffffff;
+            --text-main: #111111;
+            --text-muted: #666666;
+            --border-color: #eeeeee;
+            --accent: #222222;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            background: var(--card-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            margin-left: 25px;
+            cursor: pointer;
+            transition: color 0.2s;
+            font-weight: 300;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 22px;
+            font-weight: 500;
+            margin-top: 0;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .welcome-hero {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 30px;
+        }
+
+        .welcome-hero p {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 15px auto 0 auto;
+            font-weight: 300;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 20px;
+            background: #fafafa;
+        }
+
+        .feature-item h3 {
+            margin-top: 0;
+            font-size: 16px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feature-item p {
+            margin-bottom: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .stats-banner {
+            display: flex;
+            justify-content: space-around;
+            background: #111111;
+            color: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .stat-box h4 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .stat-box p {
+            margin: 5px 0 0 0;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999999;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        input[type="text"],
+        select,
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: #fafafa;
+            color: var(--text-main);
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #555;
+        }
+
+        .outfit-card {
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background: #ffffff;
+        }
+
+        .outfit-items {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .outfit-item-node {
+            text-align: center;
+            width: 90px;
+        }
+
+        .outfit-item-node img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .outfit-item-title {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 5px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .divider {
+            font-size: 24px;
+            color: #ccc;
+            font-weight: 300;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-container">
+            <h1>ÉDITION</h1>
+            <nav>
+                <a onclick="switchPage('home')">Главная</a>
+                <a onclick="switchPage('wardrobe')">Гардероб и Архив</a>
+                <a onclick="switchPage('stylist')">Стилист</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div id="page-home" class="page">
+            <div class="card">
+                <div class="welcome-hero">
+                    <h2
+                        style="border: none; margin-bottom: 0; font-size: 28px; letter-spacing: 3px; text-transform: uppercase;">
+                        Понятие капсулы</h2>
+                    <p>Интеллектуальный подход к стилю. Осознанный выбор вещей, которые идеально сочетаются между собой,
+                        исключая визуальный шум и перепотребление.</p>
+                </div>
+
+                <h3>О системе ÉDITION</h3>
+                <p style="color: var(--text-muted); font-size: 15px;">
+                    Это цифровой ассистент вашего гардероба. Система позволяет структурировать имеющуюся одежду,
+                    автоматически распределять её по категориям и моделировать готовые образы для любого сезона за один
+                    клик.
+                </p>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h3>01 // Цифровой архив</h3>
+                        <p>Загружайте фотографии ваших вещей, распределяя их по сезонам для удобного визуального
+                            контроля всей коллекции.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>02 // Авто-категории</h3>
+                        <p>Искусственный интеллект бэкенда мгновенно сканирует название вещи и определяет её тип: Верх,
+                            Низ или Обувь.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>03 // Стилист</h3>
+                        <p>Алгоритм проверяет совместимость и генерирует до пяти готовых вариаций капсульных луков на
+                            выбранный сезон.</p>
+                    </div>
+                </div>
+
+                <div class="stats-banner">
+                    <div class="stat-box">
+                        <h4 id="stat-total">0</h4>
+                        <p>Всего в архиве</p>
+                    </div>
+                    <div class="stat-box">
+                        <h4 id="stat-capsules">0</h4>
+                        <p>Доступно комбинаций</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-wardrobe" class="page" style="display: none;">
+            <div class="card">
+                <h2>Добавить вещь в коллекцию</h2>
+                <form id="clothesForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="title">Название вещи</label>
+                        <input type="text" id="title"
+                            placeholder="Введите название (например: Черная футболка, Джинсы)..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="season">Сезон</label>
+                        <select id="season">
+                            <option value="summer">Лето</option>
+                            <option value="winter">Зима</option>
+                            <option value="spring">Весна</option>
+                            <option value="autumn">Осень</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageFile">Фотография одежды</label>
+                        <input type="file" id="imageFile" accept="image/*">
+                    </div>
+
+                    <button type="submit">Сохранить в архив</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Архив одежды</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Фото</th>
+                            <th>Название</th>
+                            <th>Категория (Авто)</th>
+                            <th>Сезон</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clothesTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="page-stylist" class="page" style="display: none;">
+            <div class="card">
+                <h2>Смоделировать сочетания</h2>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">
+                    Выберите сезон. Система подберет капсулу, автоматически комбинируя подходящие вещи категорий Верх,
+                    Низ и Обувь.
+                </p>
+
+                <div class="form-group" style="max-width: 300px; margin-bottom: 25px;">
+                    <label for="stylistSeason">Сезон капсулы:</label>
+                    <select id="stylistSeason">
+                        <option value="summer">Лето</option>
+                        <option value="winter">Зима</option>
+                        <option value="spring">Весна</option>
+                        <option value="autumn">Осень</option>
+                    </select>
+                </div>
+
+                <button id="generateBtn">Сгенерировать образы</button>
+
+                <div id="outfitsResult" style="margin-top: 30px;"></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const BACKEND_URL = 'http://localhost:5000/api';
+
+        function updateLiveStats(clothes) {
+            const totalEl = document.getElementById('stat-total');
+            const capEl = document.getElementById('stat-capsules');
+            if (!totalEl || !capEl) return;
+
+            totalEl.innerText = clothes.length;
+
+            const seasons = ['summer', 'winter', 'spring', 'autumn'];
+            let totalCombinations = 0;
+
+            seasons.forEach(s => {
+                const sItems = clothes.filter(i => i.season === s);
+                const tops = sItems.filter(i => i.category === 'top').length;
+                const bottoms = sItems.filter(i => i.category === 'bottom').length;
+                const shoes = sItems.filter(i => i.category === 'shoes').length;
+                totalCombinations += (tops * bottoms * shoes);
+            });
+
+            capEl.innerText = totalCombinations;
+        }
+
+        async function loadWardrobe() {
+                try {
+                    const response = await fetch(`${BACKEND_URL}/clothes`);
+                    const clothes = await response.json();
+
+                    updateLiveStats(clothes);
+
+                    const tableBody = document.getElementById('clothesTableBody');
+                    if (!tableBody) return;
+
+                    tableBody.innerHTML = '';
+
+                    if (clothes.length === 0) {
+                        
+                        tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#999; padding:30px;">Архив пока пуст. Самое время добавить вещи!</td></tr>`;
+                        return;
+                    }
+
+                    clothes.forEach(item => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td><img src="${item.imageUrl}" alt="${item.title}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;"></td>
+                            <td><strong>${item.title}</strong></td>
+                            <td><span class="tag">${item.category}</span></td>
+                            <td>${item.season}</td>
+                            <td><button onclick="deleteItem('${item.id}')" style="background:#cc0000; padding:6px 12px; font-size:12px; width:auto; text-transform:none; letter-spacing:0;">Удалить</button></td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                } catch (error) {
+                    console.error(error);
+                }
+            }
+
+        async function deleteItem(id) {
+            if (!confirm('Вы уверены, что хотите удалить эту вещь из архива?')) return;
+
+            try {
+                const response = await fetch(`${BACKEND_URL}/clothes/${id}`, {
+                    method: 'DELETE'
+                });
+                if (response.ok) {
+                    await loadWardrobe(); 
+                } else {
+                    alert('Не удалось удалить вещь');
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        }
+    
+
+        document.getElementById('clothesForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const titleInput = document.getElementById('title');
+            const seasonInput = document.getElementById('season');
+            const fileInput = document.getElementById('imageFile');
+
+            const formData = new FormData();
+            formData.append('title', titleInput.value);
+            formData.append('season', seasonInput.value);
+
+            if (fileInput.files[0]) {
+                formData.append('image', fileInput.files[0]);
+            }
+
+            try {
+                const response = await fetch(`${BACKEND_URL}/clothes`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    titleInput.value = '';
+                    fileInput.value = '';
+                    await loadWardrobe();
+                } else {
+                    const err = await response.json().catch(() => ({}));
+                    alert('Ошибка: ' + (err.error || 'Проверьте поля'));
+                }
+            } catch (error) {
+                console.error(error);
+            }
+        });
+
+        async function generateOutfits() {
+            const resultDiv = document.getElementById('outfitsResult');
+            const seasonSelect = document.getElementById('stylistSeason');
+            if (!resultDiv || !seasonSelect) return;
+
+            const selectedSeason = seasonSelect.value;
+            resultDiv.innerHTML = '<p style="color:#666;">Моделирование уникальных образов...</p>';
+
+            try {
+                const response = await fetch(`${BACKEND_URL}/generate-outfits?season=${selectedSeason}`);
+                const outfits = await response.json();
+
+                if (!outfits || outfits.length === 0) {
+                    resultDiv.innerHTML = `
+                        <div style="padding: 20px; border: 1px dashed #cc0000; border-radius: 6px; color: #cc0000; background: #fff8f8;">
+                            Ни одного образа не найдено для сезона <b>"${selectedSeason}"</b>.<br><br>
+                            Добавьте вещи этого сезона с ключевыми словами: верх (футболка, топ), низ (джинсы, брюки), обувь (кеды, кроссовки).
+                        </div>`;
+                    return;
+                }
+
+                resultDiv.innerHTML = '';
+                outfits.forEach(outfit => {
+                    const card = document.createElement('div');
+                    card.className = 'outfit-card';
+
+                    let itemsHtml = outfit.items.map(item => `
+                        <div class="outfit-item-node">
+                            <img src="${item.imageUrl}" alt="${item.title}">
+                            <div class="outfit-item-title" title="${item.title}">${item.title}</div>
+                        </div>
+                    `).join('<div class="divider">+</div>');
+
+                    card.innerHTML = `
+                        <h4 style="margin: 0 0 5px 0; font-weight: 500; color: #111;">${outfit.title}</h4>
+                        <div class="outfit-items">${itemsHtml}</div>
+                    `;
+                    resultDiv.appendChild(card);
+                });
+            } catch (error) {
+                console.error(error);
+                resultDiv.innerHTML = '<p style="color: red;">Ошибка на стороне сервера.</p>';
+            }
+        }
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.style.display = 'none');
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) target.style.display = 'block';
+
+            document.querySelectorAll('nav a').forEach(link => {
+                const attr = link.getAttribute('onclick');
+                if (attr && attr.includes(pageId)) {
+                    link.style.color = 'var(--text-main)';
+                    link.style.fontWeight = '500';
+                } else {
+                    link.style.color = 'var(--text-muted)';
+                    link.style.fontWeight = '300';
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadWardrobe();
+            document.getElementById('generateBtn').addEventListener('click', generateOutfits);
+            switchPage('home'); 
+        });
+    </script>
+</body>
+
+</html>
